@@ -1,0 +1,45 @@
+// Fill out your copyright notice in the Description page of Project Settings.
+
+#pragma once
+
+#include "CoreMinimal.h"
+#include "GameFramework/HUD.h"
+#include "TimeHUD.generated.h"
+
+class UTimeUserWidget;
+class UOverlayWidgetController;
+class UAttributeMenuWidgetController;
+class UAbilitySystemComponent;
+class UAttributeSet;
+
+struct FWidgetControllerParams;
+
+/**
+ * 
+ */
+UCLASS()
+class TIMEROULETTE_API ATimeHUD : public AHUD
+{
+	GENERATED_BODY()
+
+public:
+	UPROPERTY() 
+	TObjectPtr<UTimeUserWidget> OverlayWidget;
+
+	UOverlayWidgetController* GetOverlayWidgetController(const FWidgetControllerParams& WCParams);
+
+	void InitOverlay(APlayerController* PC, APlayerState* PS, UAbilitySystemComponent* ASC, UAttributeSet* AS);
+
+
+protected:
+
+private:
+	UPROPERTY(EditAnywhere)
+	TSubclassOf<UTimeUserWidget> OverlayWidgetClass;
+	
+	UPROPERTY()
+	TObjectPtr<UOverlayWidgetController> OverlayWidgetController;
+
+	UPROPERTY(EditAnywhere)
+	TSubclassOf<UOverlayWidgetController> OverlayWidgetControllerClass;
+};
